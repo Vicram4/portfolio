@@ -2,21 +2,21 @@ import type { Project } from "@/content/types";
 import buscador from "./buscador.webp";
 import cover from "./cover.webp";
 import ficha from "./ficha.webp";
-import interurbanos from "./interurbanos.webp";
-import linea27 from "./linea-27.webp";
+import dia from "./dia.webp";
 import movil from "./movil.webp";
+import tren from "./tren.webp";
 import arquitectura from "./arquitectura.webp";
 
 // Datos tomados de PROGRESS.md y sobre.html de madrid-en-vivo, y de la web publicada
-// (capturas del 6-nov-2026). No añadir nada que no esté allí.
+// (capturas del 30-dic-2026). No añadir nada que no esté allí.
 export const mapadrid: Project = {
   slug: "mapadrid",
   title: "Mapadrid",
   year: 2026,
   featured: true,
   summary: {
-    es: "Los autobuses de la EMT de Madrid, en tiempo real, sobre un mapa 3D de la ciudad de noche: como un radar de aviones, pero con la ciudad. Se puede pinchar cada autobús o buscar una línea para ver su recorrido. Sigue creciendo, con BiciMAD y más datos en camino.",
-    en: "Madrid’s EMT buses, in real time, on a 3D map of the city at night: like a flight radar, but for the city. You can click any bus or search for a line to see its route. Still growing, with BiciMAD and more data on the way.",
+    es: "Madrid en tiempo real sobre un mapa 3D: los autobuses de la EMT, los trenes de Cercanías y las estaciones de BiciMAD, con la luz que hay en la ciudad en ese momento. Como un radar de aviones, pero con la ciudad. Se puede seguir a cada vehículo o buscar una línea, un barrio o una estación.",
+    en: "Madrid in real time on a 3D map: EMT buses, Cercanías commuter trains and BiciMAD bike stations, under the light the city has at that very moment. Like a flight radar, but for the city. You can follow any vehicle or search for a line, a neighbourhood or a station.",
   },
   kind: {
     es: "Proyecto personal · Web pública · En desarrollo",
@@ -30,26 +30,33 @@ export const mapadrid: Project = {
     es: "nov. 2026 – actualidad",
     en: "Nov 2026 – present",
   },
-  stack: ["JavaScript", "MapLibre GL JS", "Vercel Functions", "API de la EMT", "OpenStreetMap"],
+  stack: [
+    "JavaScript",
+    "MapLibre GL JS",
+    "WebGL",
+    "Vercel Functions",
+    "API de la EMT",
+    "OpenStreetMap",
+  ],
   links: {
     live: "https://mapadrid.vercel.app",
   },
   liveKind: "site",
   liveNote: {
-    es: "Datos reales en directo. Al abrirla, una línea puede tardar unos minutos en mostrar todos sus autobuses.",
-    en: "Live, real data. When you open it, a line may take a few minutes to show all its buses.",
+    es: "Datos reales en directo. Al abrirla, una línea puede tardar unos minutos en mostrar sus autobuses.",
+    en: "Live, real data. When you open it, a line may take a few minutes to show its buses.",
   },
   cover: {
     src: cover,
     alt: {
-      es: "Mapadrid: el estadio Santiago Bernabéu iluminado entre edificios en 3D de noche, con ventanas encendidas, el paseo de la Castellana y autobuses de la EMT marcados con su número de línea. Arriba, los avisos «Autobuses reales de la EMT · 274 vistos», «Interurbanos según horario» y «Luces de tráfico simuladas», y el buscador de líneas.",
-      en: "Mapadrid: the Santiago Bernabéu stadium lit up among 3D buildings at night, with lit windows, the Paseo de la Castellana and EMT buses marked with their line number. At the top, the labels “Real EMT buses · 274 seen”, “Intercity buses by timetable” and “Simulated traffic lights”, and the line search box.",
+      es: "Mapadrid al atardecer: el centro de Madrid en 3D, con tejados de teja y ventanas encendidas, y decenas de autobuses de la EMT con su número de línea alrededor de Cibeles. Abajo, una panorámica de la ciudad que hace de reloj, a las 18:06, con el nombre en neón, y los contadores: EMT, 677 en vivo; Cercanías, 92 en vivo; Interurbanos, 1193 según horario; BiciMAD, 669 estaciones; Tráfico, simulado.",
+      en: "Mapadrid at dusk: central Madrid in 3D, with tiled roofs and lit windows, and dozens of EMT buses with their line number around Cibeles. Below, a city skyline that works as a clock, at 18:06, with the name in neon, and the counters: EMT, 677 live; Cercanías, 92 live; Intercity, 1193 by timetable; BiciMAD, 669 stations; Traffic, simulated.",
     },
   },
 
   stats: [
     {
-      value: "237",
+      value: "238",
       label: { es: "líneas de la EMT con su recorrido", en: "EMT lines with their full route" },
     },
     {
@@ -63,12 +70,12 @@ export const mapadrid: Project = {
   ],
 
   goal: {
-    es: "Ver cómo se mueve Madrid de un vistazo, con datos reales: un mapa nocturno y vistoso donde los autobuses circulan en directo, que funcione en el móvil y no cueste nada mantener.",
-    en: "See how Madrid moves at a glance, with real data: a striking night-time map where buses move live, that works on a phone and costs nothing to run.",
+    es: "Ver cómo se mueve Madrid de un vistazo, con datos reales: un mapa vistoso, con la luz de cada hora, donde autobuses y trenes circulan en directo, que funcione en el móvil y no cueste nada mantener.",
+    en: "See how Madrid moves at a glance, with real data: a striking map, lit according to the time of day, where buses and trains move live, that works on a phone and costs nothing to run.",
   },
   challenge: {
-    es: "La EMT da la posición de los autobuses por paradas y con un límite de consultas, así que no se puede preguntar por toda la ciudad a cada momento. Además, la posición real llega cada 2 minutos aproximadamente, y el mapa tiene que moverse con fluidez entre medias y dejar claro en todo momento qué es real, qué es estimado y qué es simulado.",
-    en: "The EMT provides bus positions per stop and with a query limit, so you can’t ask about the whole city at every moment. On top of that, the real position arrives roughly every 2 minutes, and the map has to move smoothly in between while always making clear what is real, what is estimated and what is simulated.",
+    es: "La EMT da la posición de los autobuses por paradas y con un límite diario de consultas, así que no se puede preguntar por toda la ciudad a cada momento. Además, cada fuente va a su ritmo: un autobús cambia de posición cada 2 minutos aproximadamente, Renfe publica cada 20 segundos y de los interurbanos solo hay horarios. El mapa tiene que moverse con fluidez y dejar claro en todo momento qué es real, qué es estimado y qué es simulado.",
+    en: "The EMT provides bus positions per stop and with a daily query limit, so you can’t ask about the whole city at every moment. On top of that, each source has its own pace: a bus’s position changes roughly every 2 minutes, Renfe publishes every 20 seconds and intercity buses only have timetables. The map has to move smoothly while always making clear what is real, what is estimated and what is simulated.",
   },
 
   features: [
@@ -76,16 +83,31 @@ export const mapadrid: Project = {
       group: { es: "En el mapa", en: "On the map" },
       items: {
         es: [
-          "Madrid de noche en 3D, con edificios, ventanas encendidas y el Bernabéu iluminado, y una entrada de cámara que acaba mostrando la ciudad entera.",
-          "Autobuses reales de la EMT en directo; entre una posición y la siguiente, su avance se estima siguiendo su recorrido.",
-          "Interurbanos con parada en Madrid según el horario oficial del Consorcio, en aro verde y hueco y avisados como no reales.",
-          "Luces de tráfico decorativas y un botón «Ver un día en un minuto», ambos indicados como simulados.",
+          "Autobuses de la EMT en vivo, como modelos en 3D; entre una posición y la siguiente, su avance se estima siguiendo su recorrido.",
+          "Trenes de Cercanías en vivo, con los datos abiertos de Renfe y el color de su línea.",
+          "Estaciones de BiciMAD con sus bicis y anclajes libres, al acercarse.",
+          "Interurbanos y urbanos de otros municipios según el horario oficial del Consorcio, medio transparentes y avisados como no reales.",
         ],
         en: [
-          "Madrid at night in 3D, with buildings, lit windows and an illuminated Bernabéu, and a camera intro that ends on the whole city.",
-          "Real EMT buses, live; between one position and the next, their progress is estimated along their route.",
-          "Intercity buses that stop in Madrid, placed by the Consorcio’s official timetable, drawn as hollow green rings and labelled as not real.",
-          "Decorative traffic lights and a “See a day in a minute” button, both labelled as simulated.",
+          "Live EMT buses, as 3D models; between one position and the next, their progress is estimated along their route.",
+          "Live Cercanías commuter trains, using Renfe’s open data and each line’s colour.",
+          "BiciMAD stations with their available bikes and docks, when you zoom in.",
+          "Intercity buses and town buses elsewhere in the region, placed by the Consorcio’s official timetable, drawn half-transparent and labelled as not real.",
+        ],
+      },
+    },
+    {
+      group: { es: "La luz de cada hora", en: "The light of each hour" },
+      items: {
+        es: [
+          "Noche, amanecer, día o atardecer según la hora real de Madrid, con las sombras hacia donde toca y las ventanas y farolas encendidas de noche.",
+          "Una panorámica de la ciudad hace de reloj: se arrastra para ver Madrid a otra hora, siempre marcada como «hora simulada».",
+          "«Ver un día en un minuto»: 24 horas de luz y tráfico simulado a cámara rápida.",
+        ],
+        en: [
+          "Night, dawn, day or dusk according to the real time in Madrid, with shadows falling the right way and windows and street lamps lit at night.",
+          "A city skyline works as a clock: drag it to see Madrid at another time, always labelled as simulated.",
+          "“See a day in a minute”: 24 hours of light and simulated traffic, sped up.",
         ],
       },
     },
@@ -93,14 +115,16 @@ export const mapadrid: Project = {
       group: { es: "Buscar y consultar", en: "Search and details" },
       items: {
         es: [
-          "Buscador de líneas y autobuses, también por destino: dibuja el recorrido completo de cualquiera de las 237 líneas de la EMT y cuenta sus autobuses en el mapa.",
-          "Recorridos de las demás líneas interurbanas y urbanas de otros municipios de la Comunidad.",
-          "Ficha de cada autobús al pincharlo: línea, destino, número de autobús, próxima parada y hace cuánto llegó su última posición real.",
+          "Un solo buscador para líneas, autobuses, trenes, estaciones, BiciMAD, pueblos y barrios, con los resultados agrupados.",
+          "Ficha con forma de frontal del vehículo y letrero luminoso: destino, próxima parada, por dónde va del recorrido y antigüedad del último dato real.",
+          "Al elegir un autobús o un tren, la cámara lo sigue.",
+          "Cada tipo de vehículo se puede ocultar, y la web lo recuerda.",
         ],
         en: [
-          "Search for lines and buses, also by destination: it draws the full route of any of the 237 EMT lines and counts its buses on the map.",
-          "Routes of the other intercity lines and of town bus lines elsewhere in the Region of Madrid.",
-          "A card for each bus when you click it: line, destination, bus number, next stop and how long ago its last real position arrived.",
+          "A single search box for lines, buses, trains, stations, BiciMAD, towns and neighbourhoods, with grouped results.",
+          "A card shaped like the front of the vehicle, with an LED sign: destination, next stop, progress along the route and the age of the last real data.",
+          "When you pick a bus or a train, the camera follows it.",
+          "Each type of vehicle can be hidden, and the site remembers your choice.",
         ],
       },
     },
@@ -108,16 +132,12 @@ export const mapadrid: Project = {
       group: { es: "En desarrollo", en: "In development" },
       items: {
         es: [
-          "BiciMAD: añadir las bicicletas públicas de Madrid.",
-          "Más datos donde se está mirando: al acercarse a una zona, ver todos sus autobuses sin pasar del límite diario de consultas.",
           "Volver a ver lo ocurrido: guardar los datos para reproducir cómo se movió la ciudad, sin salir de los 0 €.",
-          "Pruebas en móviles reales, imagen para compartir y un vídeo corto de presentación.",
+          "Imagen para compartir y un vídeo corto de presentación.",
         ],
         en: [
-          "BiciMAD: adding Madrid’s public bikes.",
-          "More data where you’re looking: when you zoom into an area, see all its buses without exceeding the daily query limit.",
           "Replay what happened: storing the data to play back how the city moved, while staying at €0.",
-          "Testing on real phones, a sharing image and a short presentation video.",
+          "A sharing image and a short presentation video.",
         ],
       },
     },
@@ -127,29 +147,36 @@ export const mapadrid: Project = {
     {
       title: { es: "Ninguna clave en el navegador", en: "No keys in the browser" },
       text: {
-        es: "La página nunca habla directamente con la EMT: lo hace una función de Vercel con las claves guardadas como secretos. Esa función reparte las consultas por turnos, 32 paradas por ronda, y guarda la respuesta 30 segundos en la red de Vercel, así que muchas visitas a la vez no gastan más consultas.",
-        en: "The page never talks to the EMT directly: a Vercel function does, with the keys stored as secrets. That function spreads queries in turns, 32 stops per round, and caches the response for 30 seconds on Vercel’s network, so many simultaneous visits don’t use up more queries.",
+        es: "La página nunca habla directamente con la EMT ni con Renfe: lo hacen funciones de Vercel, con las claves de la EMT guardadas como secretos. Cada respuesta se guarda entre 20 y 60 segundos en la red de Vercel, así que muchas visitas a la vez no multiplican las consultas.",
+        en: "The page never talks to the EMT or Renfe directly: Vercel functions do, with the EMT keys stored as secrets. Each response is cached for 20 to 60 seconds on Vercel’s network, so many simultaneous visits don’t multiply the queries.",
       },
     },
     {
-      title: { es: "Fluido también lejos", en: "Smooth even when zoomed out" },
+      title: { es: "Más datos donde se mira", en: "More data where you’re looking" },
       text: {
-        es: "El número de luces no crece al ver toda la ciudad, en el móvil hay menos, y solo circulan por lo que se ve. Los edificios aparecen a partir de cierto zoom y los autobuses fuera de pantalla no se dibujan. Si la página detecta que va lenta, baja la calidad por sí sola.",
-        en: "The number of lights doesn’t grow when viewing the whole city, there are fewer on phones, and they only move through what’s on screen. Buildings appear from a certain zoom level and off-screen buses aren’t drawn. If the page detects it’s running slowly, it lowers the quality on its own.",
+        es: "La ciudad entera se consulta por turnos, 32 paradas por ronda. Al acercarse, la página pide además los cuadros de unos 2 km que están a la vista, con las paradas justas para cubrir cada línea y un tope por hora para no pasar del límite diario de la EMT.",
+        en: "The whole city is queried in turns, 32 stops per round. When you zoom in, the page also requests the roughly 2 km squares in view, using just enough stops to cover each line and an hourly cap to stay within the EMT’s daily limit.",
+      },
+    },
+    {
+      title: { es: "Fluido también en 3D", en: "Smooth in 3D too" },
+      text: {
+        es: "Los vehículos se dibujan con WebGL propio dentro del mapa, sin añadir otra librería 3D. Los edificios aparecen a partir de cierto zoom y en el móvil hay menos tráfico simulado. Si el aparato va justo, la página quita por sí sola sombras, brillo de farolas y coches.",
+        en: "Vehicles are drawn with custom WebGL inside the map, without adding another 3D library. Buildings appear from a certain zoom level and there is less simulated traffic on phones. If the device struggles, the page drops shadows, street-lamp glow and cars on its own.",
       },
     },
     {
       title: { es: "Sincera con los datos", en: "Honest about the data" },
       text: {
-        es: "Cada elemento dice lo que es: real, según horario, estimado o simulado. Los avisos están siempre a la vista, en el buscador y en cada ficha, y una página explica de dónde sale cada dato y hasta dónde llega.",
-        en: "Every element says what it is: real, by timetable, estimated or simulated. The labels are always visible, in the search box and on every card, and a page explains where each piece of data comes from and how far it reaches.",
+        es: "Cada elemento dice lo que es: en vivo, según horario, estimado o simulado. Los vehículos dibujados al pie son a la vez leyenda e interruptores, y una página explica qué es real y qué no, incluso qué parte de la ciudad es solo un dibujo.",
+        en: "Every element says what it is: live, by timetable, estimated or simulated. The vehicles drawn at the bottom are both legend and switches, and a page explains what is real and what isn’t, including which parts of the city are just a drawing.",
       },
     },
     {
       title: { es: "Lo más simple posible", en: "As simple as possible" },
       text: {
-        es: "Una sola página con JavaScript sin framework y MapLibre para el mapa. Unos scripts de Node preparan de antemano las calles de OpenStreetMap, los recorridos de la EMT y los horarios del Consorcio en archivos compactos, así que la web no necesita base de datos.",
-        en: "A single page with framework-free JavaScript and MapLibre for the map. A few Node scripts prepare OpenStreetMap streets, EMT routes and Consorcio timetables ahead of time as compact files, so the site needs no database.",
+        es: "JavaScript sin framework y MapLibre para el mapa. Unos scripts de Node preparan de antemano calles, recorridos, vías, horarios y lugares en archivos compactos, así que la web no necesita base de datos.",
+        en: "Framework-free JavaScript and MapLibre for the map. A few Node scripts prepare streets, routes, tracks, timetables and places ahead of time as compact files, so the site needs no database.",
       },
     },
   ],
@@ -157,12 +184,13 @@ export const mapadrid: Project = {
   stackDetail: [
     {
       layer: { es: "Web", en: "Website" },
-      items: ["JavaScript", "MapLibre GL JS", "OpenFreeMap", "HTML", "CSS"],
+      items: ["JavaScript", "MapLibre GL JS", "WebGL", "OpenFreeMap", "HTML", "CSS"],
     },
     {
       layer: { es: "Datos", en: "Data" },
       items: [
         "API de la EMT (MobilityLabs)",
+        "Datos abiertos de Renfe",
         "Datos abiertos del CRTM",
         "OpenStreetMap",
         "Node.js",
@@ -179,72 +207,72 @@ export const mapadrid: Project = {
       src: ficha,
       size: "large",
       caption: {
-        es: "Ficha de un autobús en el centro, con su próxima parada",
-        en: "A bus card in the city centre, with its next stop",
+        es: "Ficha de un autobús, con su letrero y su avance por la línea",
+        en: "A bus card, with its LED sign and its progress along the line",
       },
       alt: {
-        es: "Centro de Madrid en 3D de noche con decenas de autobuses marcados con su número. Uno de la línea 2 está seleccionado y su ficha dice: «Línea 2 → Reina Victoria, autobús nº 3420, llega a Santo Domingo (parada 168) en menos de 1 min» y cuándo llegó su última posición real.",
-        en: "Central Madrid in 3D at night with dozens of buses marked with their number. One on line 2 is selected and its card reads: “Line 2 → Reina Victoria, bus no. 3420, arrives at Santo Domingo (stop 168) in under 1 min”, and when its last real position arrived.",
+        es: "Centro de Madrid en 3D al atardecer con un autobús seleccionado. Su ficha imita el frontal del vehículo, con el letrero luminoso «15 La Elipa», y dice: autobús 3387 de la EMT, 2 minutos para llegar a Sol-Sevilla, última posición real hace 38 segundos. Debajo, el botón «Dejar de seguir».",
+        en: "Central Madrid in 3D at dusk with a bus selected. Its card imitates the front of the vehicle, with the LED sign “15 La Elipa”, and reads: EMT bus 3387, 2 minutes to Sol-Sevilla, last real position 38 seconds ago. Below, the “Stop following” button.",
       },
     },
     {
       src: movil,
       size: "tall",
       caption: {
-        es: "En el móvil, con el recorrido de la línea 27",
-        en: "On a phone, with the route of line 27",
+        es: "En el móvil, con la ciudad al atardecer",
+        en: "On a phone, with the city at dusk",
       },
       alt: {
-        es: "Mapadrid en tamaño móvil: los avisos de qué es real, el buscador con «Línea 27: 8 autobuses en el mapa» y el recorrido de la línea dibujado en amarillo de Plaza de Castilla a Embajadores, con sus autobuses encima.",
-        en: "Mapadrid at phone size: the labels showing what’s real, the search box with “Line 27: 8 buses on the map” and the line’s route drawn in yellow from Plaza de Castilla to Embajadores, with its buses on it.",
+        es: "Mapadrid en tamaño móvil: el buscador, el centro de Madrid en 3D con autobuses de la EMT y su número de línea, la panorámica que hace de reloj a las 18:06 y, debajo, los cinco tipos de vehículos con sus contadores.",
+        en: "Mapadrid at phone size: the search box, central Madrid in 3D with EMT buses and their line numbers, the skyline clock at 18:06 and, below, the five types of vehicle with their counters.",
       },
     },
     {
-      src: linea27,
+      src: dia,
       size: "large",
       caption: {
-        es: "Recorrido completo de una línea sobre toda la ciudad",
-        en: "A line’s full route across the whole city",
+        es: "La misma ciudad a mediodía, arrastrando el reloj",
+        en: "The same city at noon, by dragging the clock",
       },
       alt: {
-        es: "Vista de Madrid entero con cientos de autobuses como puntos azules y la línea 27 resaltada en amarillo a lo largo de la Castellana, con el mensaje «Línea 27: 11 autobuses en el mapa».",
-        en: "View of the whole of Madrid with hundreds of buses as blue dots and line 27 highlighted in yellow along the Castellana, with the message “Line 27: 11 buses on the map”.",
+        es: "Centro de Madrid en 3D de día, con tejados de teja, calles claras y el arbolado del Retiro. El reloj marca las 12:00 con el aviso «hora simulada», y el botón dice «Volver a la hora real».",
+        en: "Central Madrid in 3D by day, with tiled roofs, light streets and the trees of El Retiro. The clock shows 12:00 with the label “simulated time”, and the button reads “Back to real time”.",
       },
     },
     {
       src: buscador,
       size: "half",
       caption: {
-        es: "Buscador de líneas y autobuses",
-        en: "Line and bus search",
+        es: "Un solo buscador para líneas, sitios y estaciones",
+        en: "A single search box for lines, places and stations",
       },
       alt: {
-        es: "Buscador con «27» escrito y sus resultados: la línea 27 Plaza Castilla ↔ Embajadores, autobuses cuyo número empieza por 27 con su línea y destino, e interurbanas de Alcalá de Henares.",
-        en: "Search box with “27” typed and its results: line 27 Plaza Castilla ↔ Embajadores, buses whose number starts with 27 with their line and destination, and intercity lines from Alcalá de Henares.",
+        es: "Buscador con «Alcalá» escrito y los resultados agrupados: en sitios y estaciones, Alcalá de Henares, sus estaciones de Cercanías, Valverde de Alcalá y Nueva Alcalá; en líneas de autobús, la 28 de la EMT y la interurbana 260, marcada «según horario».",
+        en: "Search box with “Alcalá” typed and grouped results: under places and stations, Alcalá de Henares, its Cercanías stations, Valverde de Alcalá and Nueva Alcalá; under bus lines, EMT line 28 and intercity line 260, labelled “by timetable”.",
       },
     },
     {
-      src: interurbanos,
+      src: tren,
       size: "half",
       caption: {
-        es: "Toda la Comunidad, con los interurbanos según horario",
-        en: "The whole region, with intercity buses by timetable",
+        es: "Un tren de Cercanías en vivo, con datos de Renfe",
+        en: "A live Cercanías train, with data from Renfe",
       },
       alt: {
-        es: "Mapa de la Comunidad de Madrid de noche: los autobuses de la EMT como puntos azules en la capital y los interurbanos como aros verdes por las carreteras hacia Alcobendas, Alcorcón, Móstoles o Torrejón de Ardoz.",
-        en: "Night map of the Region of Madrid: EMT buses as blue dots in the capital and intercity buses as green rings along the roads towards Alcobendas, Alcorcón, Móstoles or Torrejón de Ardoz.",
+        es: "Un tren de la línea C5 seleccionado sobre el mapa al atardecer, entre autobuses de la EMT. Su ficha roja dice: tren 19709 de Cercanías, parado en Embajadores, vía 2, posición real de Renfe hace 15 segundos.",
+        en: "A line C5 train selected on the map at dusk, among EMT buses. Its red card reads: Cercanías train 19709, stopped at Embajadores, platform 2, real position from Renfe 15 seconds ago.",
       },
     },
     {
       src: arquitectura,
       size: "large",
       caption: {
-        es: "Arquitectura: la web en Vercel y una función que consulta a la EMT con las claves a salvo",
-        en: "Architecture: the site on Vercel and a function that queries the EMT with the keys kept safe",
+        es: "Arquitectura: la web en Vercel y unas funciones que consultan a la EMT y a Renfe, con las claves a salvo",
+        en: "Architecture: the site on Vercel and functions that query the EMT and Renfe, with the keys kept safe",
       },
       alt: {
-        es: "Diagrama de arquitectura. El navegador carga por HTTPS la web en Vercel, hecha con MapLibre GL, JavaScript, HTML y CSS. Unos scripts de Node.js preparan de antemano los datos de OpenStreetMap, la EMT y el CRTM, y OpenFreeMap da el mapa base. La web pide los autobuses a una función de Vercel, con las claves como secretos y una caché de 30 segundos, que consulta la API MobilityLabs de la EMT 32 paradas por ronda.",
-        en: "Architecture diagram. The browser loads the site on Vercel over HTTPS, built with MapLibre GL, JavaScript, HTML and CSS. Node.js scripts prepare OpenStreetMap, EMT and CRTM data ahead of time, and OpenFreeMap provides the base map. The site asks a Vercel function for the buses, with the keys stored as secrets and a 30-second cache, which queries the EMT’s MobilityLabs API 32 stops per round.",
+        es: "Diagrama de arquitectura. El navegador carga por HTTPS la web en Vercel, hecha con MapLibre GL, JavaScript, WebGL y CSS. Unos scripts de Node.js preparan de antemano los datos de OpenStreetMap, la EMT, el CRTM y Renfe, y OpenFreeMap da el mapa base. La web pide los datos en vivo a funciones de Vercel, con las claves como secretos y una caché de 20 a 60 segundos, que consultan la API MobilityLabs de la EMT (autobuses y BiciMAD) y los datos abiertos de Cercanías de Renfe.",
+        en: "Architecture diagram. The browser loads the site on Vercel over HTTPS, built with MapLibre GL, JavaScript, WebGL and CSS. Node.js scripts prepare OpenStreetMap, EMT, CRTM and Renfe data ahead of time, and OpenFreeMap provides the base map. The site requests live data from Vercel functions, with the keys stored as secrets and a 20 to 60-second cache, which query the EMT’s MobilityLabs API (buses and BiciMAD) and Renfe’s Cercanías open data.",
       },
     },
   ],
@@ -254,7 +282,7 @@ export const mapadrid: Project = {
     en: "I led the project from start to finish: the idea, the product, design and technology decisions, applying for access to the EMT’s data, and reviewing and testing every part before calling it done. I built it with Claude Code as a coding assistant.",
   },
   notice: {
-    es: "No es un servicio oficial de la EMT, del Consorcio Regional de Transportes ni del Ayuntamiento de Madrid. Autobuses y recorridos: Powered by EMT de Madrid. Horarios de los interurbanos: Powered by CRTM, a partir de sus datos abiertos. Calles y edificios: © colaboradores de OpenStreetMap.",
-    en: "Not an official service of the EMT, the Consorcio Regional de Transportes or Madrid City Council. Buses and routes: Powered by EMT de Madrid. Intercity timetables: Powered by CRTM, from its open data. Streets and buildings: © OpenStreetMap contributors.",
+    es: "No es un servicio oficial de la EMT, del Consorcio Regional de Transportes, de Renfe ni del Ayuntamiento de Madrid. Autobuses, recorridos y BiciMAD: Powered by EMT de Madrid. Horarios de las demás líneas: Powered by CRTM, a partir de sus datos abiertos. Cercanías: origen de los datos, Renfe Operadora (CC BY 4.0). Calles y edificios: © colaboradores de OpenStreetMap.",
+    en: "Not an official service of the EMT, the Consorcio Regional de Transportes, Renfe or Madrid City Council. Buses, routes and BiciMAD: Powered by EMT de Madrid. Timetables for the other lines: Powered by CRTM, from its open data. Cercanías: data source, Renfe Operadora (CC BY 4.0). Streets and buildings: © OpenStreetMap contributors.",
   },
 };
